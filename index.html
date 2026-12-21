@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NERID - BOSS SCREEN</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body {
+  background: #02120a;
+  color: #00ff88;
+  padding: 12px;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(0,255,136,0.08) 0, transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(0,255,136,0.08) 0, transparent 30%);
+}
+.math-bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0.06; font-size: 28px; overflow: hidden; z-index: 0; color: #00ff88; line-height: 2.2; text-align: center;
+}
+.wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+h1 { text-align: center; font-size: 28px; letter-spacing: 2px; }
+.sub { text-align: center; color: #aaffcc; font-size: 13px; margin: 4px 0 14px; }
+.status { text-align: center; background: #022a17; border: 1px solid #00ff88; padding: 8px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+.box { background: rgba(0,30,15,0.92); border: 1px solid #00ff88; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.box h2 { font-size: 17px; margin-bottom: 10px; border-bottom: 1px solid #00ff88; padding-bottom: 6px; }
+label { font-size: 12px; color: #aaffcc; display: block; margin: 8px 0 3px; }
+input, select, textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #00ff88; background: #011a0c; color: #fff; font-size: 15px; }
+textarea { min-height: 60px; }
+.row { display: flex; gap: 8px; }
+.row > div { flex: 1; }
+button { width: 100%; padding: 12px; margin-top: 10px; border: 0; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
+.btn-green { background: #00ff88; color: #000; }
+.btn-white { background: #fff; color: #000; }
+.btn-red { background: #ff3333; color: #fff; }
+.btn-blue { background: #00ccff; color: #000; }
+.job, .inv { background: #011a0c; border: 1px solid #00cc66; border-radius: 8px; padding: 10px; margin-top: 10px; font-size: 14px; color: #fff; line-height: 1.5; }
+.job b, .inv b { color: #00ff88; }
+.small { font-size: 12px; color: #aaffcc; }
+.tag { display: inline-block; background: #00ff88; color: #000; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.tag-red { background: #ff3333; color: #fff; }
+.stock-low { color: #ff5555; font-weight: bold; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi { background: #011a0c; border: 1px solid #00ff88; padding: 10px; border-radius: 8px; text-align: center; }
+.kpi b { font-size: 22px; display: block; color: #fff; }
+</style>
+</head>
+<body>
+<div class="math-bg">Σ π √ ∞ ∫ Δ λ θ E=mc² F=ma P=100% 0+1=1 500+1800=2300 FACT ✓ THINKING ✓ TRUTH ✓</div>
+<div class="wrap">
+<h1>NERID - BOSS SCREEN</h1>
+<div class="sub">INDEPENDENT • SCIENTIFIC • MATHEMATICAL • HONEST • 24/7 • NO GUESSING</div>
+<div class="status" id="status">Connecting to server...</div>
+
+<div class="grid">
+<div class="kpi">Jobs Today<b id="kpiJobs">0</b></div>
+<div class="kpi">Money Today<b id="kpiMoney">R0</b></div>
+<div class="kpi">Invoices<b id="kpiInv">0</b></div>
+<div class="kpi">Low Stock<b id="kpiLow">0</b></div>
+</div><br>
+
+<div class="box">
+<h2>📞 PLUMBERS - WHO TO CALL</h2>
+<div class="row"><div>
+<label>STANDBY PLUMBER NUMBER</label><input id="standby" placeholder="e.g. 0821234567">
+</div><div>
+<label>ON-DUTY PLUMBER NUMBER</label><input id="duty" placeholder="e.g. 0837654321">
+</div></div>
+<button class="btn-green" onclick="savePlumbers()">💾 SAVE PLUMBERS</button>
+<button class="btn-blue" onclick="callPlumber('duty')">📞 CALL ON-DUTY PLUMBER NOW</button>
+<button class="btn-blue" onclick="callPlumber('standby')">📞 CALL STANDBY PLUMBER NOW</button>
+<div class="small">Call API not connected yet - Boss taps to call. Later NERID will call by itself when Call API is paid.</div>
+</div>
+
+<div class="box">
+<h2>🧾 NEW JOB + INVOICE</h2>
+<label>CUSTOMER NAME</label><input id="custName" placeholder="e.g. Mrs Naidoo">
+<label>CUSTOMER NUMBER (WhatsApp)</label><input id="custNum" placeholder="e.g. 27821234567">
+<label>CUSTOMER MESSAGE / PROBLEM</label><textarea id="custMsg" placeholder="e.g. Geyser burst, water everywhere"></textarea>
+<label>CUSTOMER BUDGET (R) - NERID MUST WORK UNDER BUDGET</label><input id="custBudget" type="number" placeholder="e.g. 5000">
+<button class="btn-green" onclick="sendJob()">🚀 SEND TO NERID - HANDLE IT</button>
+<label>MAKE INVOICE - Choose item</label>
+<div class="row"><div><select id="invItem">
+<option value="callout">Callout - R500</option>
+<option value="geyser_element">Geyser Element - R1800</option>
+<option value="geyser_full">Geyser Full - R4500</option>
+<option value="leaking_pipe_repair">Leaking Pipe - R850</option>
+<option value="tap_repair">Tap Repair - R450</option>
+<option value="blocked_drain">Blocked Drain - R950</option>
+<option value="toilet_repair">Toilet Repair - R750</option>
+</select></div><div><input id="invQty" type="number" value="1"></div></div>
+<button class="btn-white" onclick="makeInvoice()">🧾 MAKE FULL INVOICE</button>
+<div id="invoiceResult"></div>
+</div>
+
+<div class="box">
+<h2>📦 STOCK TAKING - REAL STOCK</h2>
+<div id="stockList">Loading stock...</div>
+<label>UPDATE STOCK - Item name</label><input id="stockItem" placeholder="e.g. geyser_element">
+<label>New Qty</label><input id="stockQty" type="number" placeholder="e.g. 10">
+<button class="btn-green" onclick="updateStock()">📦 UPDATE STOCK</button>
+<button class="btn-red" onclick="alertBossStock()">🚨 PHONE BOSS - STOCK LOW</button>
+</div>
+
+<div class="box">
+<h2>🧠 TEACH NERID - IF IT MAKES A MISTAKE</h2>
+<label>Correction - NERID will never repeat this mistake</label><input id="lessonText" placeholder="e.g. You were wrong, never quote R300">
+<button class="btn-white" onclick="teach()">🧠 SAVE LESSON</button>
+</div>
+
+<div class="box">
+<h2>📋 LIVE JOBS - REAL JOBS ONLY</h2>
+<button class="btn-green" onclick="loadData()">🔄 REFRESH JOBS + INVOICES</button>
+<div id="jobsList"></div>
+<div id="invList"></div>
+</div>
+
+<div class="box">
+<h2>ℹ️ HOW IT WORKS - REAL TEST</h2>
+<div class="small" style="color:#fff;line-height:1.7">
+• Real test = Send REAL WhatsApp to business number, NERID replies for real.<br>
+• No simulate, no fake customers in this code.<br>
+• Keys are in Render Environment only, NOT in this HTML.<br>
+• Calls: Boss taps CALL button for now. Auto-calls come later when Call API is paid.<br>
+• NERID says: PROVEN FACT / THINKING / FAITH. If not proven, says I DON'T KNOW.<br>
+• Invoices: Total = exact sum. Stock: If 0, OUT OF STOCK. Budget: If over budget, STOP + ask Boss.
+</div>
+</div>
+</div>
+
+<script>
+const SERVER_URL = "https://nerid-ai-server.onrender.com";
+let plumbers = JSON.parse(localStorage.getItem("nerid_plumbers") || '{"standby":"","duty":""}');
+document.getElementById("standby").value = plumbers.standby || "";
+document.getElementById("duty").value = plumbers.duty || "";
+
+function savePlumbers(){
+  plumbers = { standby: document.getElementById("standby").value, duty: document.getElementById("duty").value };
+  localStorage.setItem("nerid_plumbers", JSON.stringify(plumbers));
+  alert("Plumbers saved Boss!");
+}
+function callPlumber(who){
+  const num = who === "duty" ? plumbers.duty : plumbers.standby;
+  if(!num){ alert("Save plumber number first Boss"); return; }
+  window.location.href = "tel:" + num;
+}
+async function sendJob(){
+  const name = document.getElementById("custName").value;
+  const number = document.getElementById("custNum").value;
+  const msg = document.getElementById("custMsg").value;
+  const budget = document.getElementById("custBudget").value;
+  if(!msg){ alert("Type customer message first"); return; }
+  document.getElementById("status").textContent = "Sending to NERID...";
+  try{
+    const res = await fetch(SERVER_URL + "/chat", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ name: name || "Customer", number: number || "000", message: msg + " | Budget: R" + (budget || "not given") + " | Channel: Boss Screen", channel: "Boss Screen" }) });
+    const data = await res.json();
+    alert("NERID replied: " + data.reply);
+    loadData();
+  }catch(e){ alert("Server error: " + e); }
+}
+async function makeInvoice(){
+  const customer = document.getElementById("custName").value || "Customer";
+  const item = document.getElementById("invItem").value;
+  const qty = document.getElementById("invQty").value || 1;
+  try{
+    const res = await fetch(SERVER_URL + "/invoice", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ customer, items: [{ item, qty: parseInt(qty) }] }) });
+    const data = await res.json();
+    if(data.error){ alert(data.error); return; }
+    const inv = data.invoice;
+    document.getElementById("invoiceResult").innerHTML = `<div class="inv"><b>${inv.id}</b> - ${inv.customer}<br>${inv.items.map(i=> i.item + " x" + i.qty + " = R" + i.total).join("<br>")}<br><b>TOTAL: R${inv.total}</b><br>Maths: Exact sum, no guessing</div>`;
+    loadData();
+  }catch(e){ alert("Invoice error: " + e); }
+}
+async function updateStock(){
+  const item = document.getElementById("stockItem").value;
+  const qty = document.getElementById("stockQty").value;
+  if(!item) return alert("Type item name");
+  try{
+    const res = await fetch(SERVER_URL + "/stock", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ item, qty: parseInt(qty) }) });
+    const data = await res.json();
+    alert("Stock updated. Low alerts: " + (data.low_alerts.join(", ") || "None"));
+    loadData();
+  }catch(e){ alert("Stock error: " + e); }
+}
+function alertBossStock(){
+  alert("BOSS ALERT: Stock is LOW! Check Stock box above. NERID will phone Boss when Call API is connected. For now, Boss must call supplier.");
+}
+async function teach(){
+  const lesson = document.getElementById("lessonText").value;
+  if(!lesson) return alert("Type lesson first");
+  await fetch(SERVER_URL + "/lesson", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ lesson }) });
+  alert("Lesson saved. NERID will not repeat that mistake.");
+  document.getElementById("lessonText").value = "";
+}
+async function loadData(){
+  try{
+    const res = await fetch(SERVER_URL + "/jobs");
+    const data = await res.json();
+    document.getElementById("status").textContent = "✅ Connected to NERID Server - LIVE";
+    document.getElementById("kpiJobs").textContent = data.jobs.length;
+    document.getElementById("kpiInv").textContent = data.invoices.length;
+    let money = 0; data.invoices.forEach(i => money += i.total);
+    document.getElementById("kpiMoney").textContent = "R" + money;
+    let stockHtml = ""; let lowCount = 0;
+    for(const k in data.stock){
+      const v = data.stock[k];
+      if(v <= 5){ lowCount++; stockHtml += `<div><b>${k}</b>: <span class="stock-low">${v} - LOW - PHONE BOSS</span></div>`; }
+      else stockHtml += `<div><b>${k}</b>: ${v} - IN STOCK</div>`;
+    }
+    document.getElementById("stockList").innerHTML = stockHtml;
+    document.getElementById("kpiLow").textContent = lowCount;
+    document.getElementById("jobsList").innerHTML = data.jobs.length ? data.jobs.map(j => `<div class="job"><span class="tag">Priority ${j.priority}</span> <b>${j.customer}</b> - ${j.time}<br>${j.message}<br><span class="small">Channel: ${j.channel} | Status: ${j.status}</span><br>${j.reply.substring(0,400)}</div>`).join("") : "<div class='small'>No jobs yet. Send a real job above.</div>";
+    document.getElementById("invList").innerHTML = data.invoices.length ? "<h2 style='margin-top:15px'>🧾 INVOICES</h2>" + data.invoices.map(i => `<div class="inv"><b>${i.id}</b> - ${i.customer} - ${i.date}<br>${i.items.map(x=> x.item + " x" + x.qty + " = R" + x.total).join("<br>")}<br><b>TOTAL: R${i.total}</b> - ${i.status}</div>`).join("") : "";
+  }catch(e){ document.getElementById("status").textContent = "❌ Server not connected - check Render is live"; }
+}
+loadData();
+</script>
+</body>
+</html>
