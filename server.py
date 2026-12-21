@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import os
 import random
@@ -9,7 +9,9 @@ CORS(app)
 @app.route("/")
 def home():
     return jsonify({"status": "ok", "message": "Nerid is live"})
-
+@app.route("/app")
+def serve_app():
+    return send_from_directory(".", "index.html")
 @app.route("/health")
 def health():
     return jsonify({"status": "ok"})
